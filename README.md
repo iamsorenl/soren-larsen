@@ -1,6 +1,6 @@
 # Soren Larsen Portfolio
 
-Welcome to my portfolio repository! This is a modern, responsive personal website built to showcase my skills, projects, and professional experiences as an AI & Full-Stack Engineer. The portfolio features a typographic, palette-driven design with dark/light theme support and data-driven content management.
+Welcome to my portfolio repository! This is a modern, responsive personal website built to showcase my skills, projects, and professional experiences as an AI Engineer. The portfolio features a typographic, palette-driven design with dark/light theme support and data-driven content management.
 
 ## 🚀 Live Demo
 
@@ -115,7 +115,7 @@ worker/                   # Cloudflare Worker backend for the chat widget
 
 ### **Hero**
 
-- Name in Fraunces serif, role line ("AI & Full-Stack Engineer • Founding Engineer @ Levangie Laboratories"), tagline pulled from `about.json`
+- Name in Fraunces serif, role line ("AI Engineer" plus the headline tagline), tagline pulled from `about.json`
 - Three CTAs: Resume (anchor download), Contact (smooth-scroll to contact section), GitHub
 - 11-image cross-fading photo carousel on the right at desktop widths, stacked below the text on mobile, with clickable + focus-visible dot indicators
 - Subtle indigo-tinted gradient background that's the page's single colored block

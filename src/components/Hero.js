@@ -168,21 +168,12 @@ const Hero = () => {
                         lineHeight: 1.5,
                     }}
                 >
-                    <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>
-                        AI &amp; Full-Stack Engineer
+                    <Box component="span" sx={{ display: 'block', fontWeight: 500 }}>
+                        AI Engineer
                     </Box>
-                    <Box
-                        component="span"
-                        aria-hidden="true"
-                        sx={{
-                            display: { xs: 'none', sm: 'inline' },
-                            mx: 1.25,
-                            color: isDark ? 'primary.light' : 'primary.main',
-                        }}
-                    >
-                        •
+                    <Box component="span" sx={{ display: 'block', fontSize: { xs: '0.95rem', md: '1.05rem' } }}>
+                        I build full-stack apps around AI agents, and go deep on the agents and the models under them
                     </Box>
-                    Product Engineer
                 </Typography>
 
                 <Box sx={{ mt: 2.5, maxWidth: 600 }}>
