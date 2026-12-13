@@ -6,7 +6,7 @@
         "startDate": "February 2026",
         "endDate": "September 2026",
         "link": "https://causality.ai/",
-        "description": "Causality, formerly Levangie Laboratories, is building AI that learns how people judge, decide and act. Its learning architecture captures experience, so the context behind one decision can shape the next, and that experience carries over even when the underlying model changes. The platform is built for expert work in fields like real estate, energy, healthcare and law.\n\nAs a founding engineer on a two-person team, I took the platform from early pilots to paying enterprise customers.",
+        "description": "Causality, formerly Levangie Laboratories, is building AI that learns how people judge, decide and act. Its learning architecture captures experience, so the context behind one decision can shape the next, and that experience carries over even when the underlying model changes. The platform is built for expert work in fields like real estate, energy, healthcare and law.\n\nAs a founding engineer on a two-person team, I took the platform from early pilots to paying enterprise customers. I built the customer-facing agents across web chat, SMS, Telegram and WhatsApp, the embeddable chat that unblocked a customer pilot and purchase, and the OAuth, webhook and scheduling integrations that connected agents to the tools customers already used. I built the organization accounts, roles, billing and credits that let us sell to whole teams instead of one license at a time, and moved existing customers onto them.",
         "skills": [
             "Python",
             "FastAPI",
@@ -16,11 +16,10 @@
             "PostgreSQL",
             "Docker",
             "GCP",
-            "Artificial Intelligence (AI)",
             "Full-Stack Development"
         ],
         "category": "professional",
-        "details": "Causality, formerly Levangie Laboratories, builds AI agent products. I was one of two engineers and owned the platform side, the infrastructure, the deploys, the API and the frontend. Most of the work came out of customer conversations, from the first requirements through demos, launch and production troubleshooting. I built the embedded chat product that turned an enterprise pilot into a purchase, the multi-tenant billing that brought on the first organizational customer, and the container runtime. I built the CI pipeline and a one-command release with rollback, and when the platform kept falling over under load I pulled the front-loading out of startup and took boot memory from 594 MB to 147 MB.",
+        "details": "Causality, formerly Levangie Laboratories, builds AI agent products. I was one of two engineers, and I owned the runtime, deploys, API and frontend under the agents. Most of the work came out of customer conversations, from the first requirements through demos, launch and production troubleshooting. When the platform kept falling over under load I pulled the front-loading out of startup and took boot memory from 594 MB to 147 MB.",
         "image": "causality"
     },
     {
@@ -31,7 +30,7 @@
         "startDate": "June 2025",
         "endDate": "January 2026",
         "link": "https://graywhale.ai/",
-        "description": "Gray Whale builds the optimization layer between AI models and your application stack, called \"pre-thinking,\" based on $35M in DARPA-funded research and a new Large Interaction Model.\n\nThe engineering team built their tools on the agent framework I made, benchmarks I helped build tested the model, and my prototypes showed up in customer demos and in projects at the Developer Camp hackathon I co-hosted with Dom Sagolla.",
+        "description": "Gray Whale builds the optimization layer between AI models and your application stack, called \"pre-thinking,\" based on $35M in DARPA-funded research and a new Large Interaction Model.\n\nThe engineering team built their tools on the agent framework I made, the retrieval and function-calling benchmarks I helped build tested the model, and my prototypes showed up in customer demos and in projects at the Developer Camp hackathon I helped host.",
         "skills": [
             "Python",
             "LangGraph",
@@ -40,7 +39,6 @@
             "BM25",
             "OpenAI",
             "Artificial Intelligence (AI)",
-            "Machine Learning",
             "Natural Language Processing (NLP)"
         ],
         "category": "professional",
@@ -50,7 +48,7 @@
                 "url": "/videos/gray-whale-surf-ranch-720p.mp4"
             }
         ],
-        "details": "Gray Whale is an enterprise AI company building Large Interaction Models. I built the agent framework the other three engineers used to connect their tools and specialized agents, helped benchmark the model, and co-hosted the Developer Camp hackathon with Dom Sagolla, where I built the formatter people used to get their own data onto the platform. I also built a native audio-filter plugin that ran speech to text on device with whisper.cpp. I stayed on afterward for light product testing and advisory work."
+        "details": "Gray Whale is an enterprise AI company building Large Interaction Models. I built the agent framework the other three engineers used to connect their tools and specialized agents, helped benchmark the model, and helped host the Developer Camp hackathon, where I built the formatter people used to get their own data onto the platform. I also built a native audio-filter plugin that ran speech to text on device with whisper.cpp. I stayed on afterward for light product testing and advisory work."
     },
     {
         "company": "Onda Sports Inc.",
@@ -67,7 +65,6 @@
             "Google Gemini",
             "GCP",
             "Artificial Intelligence (AI)",
-            "Machine Learning",
             "Software Development",
             "Natural Language Processing (NLP)"
         ],
@@ -121,6 +118,11 @@
         "category": "professional",
         "details": "Boardal is a mobile marketplace with more than 20,000 registered users. I was the first hire after the two founders and the only engineer besides a cofounder, who shared the technical work with me. I built saved search alerts with push delivery that brought people back, reworked the chat architecture, and reviewed each App Store release with the cofounder. Toward the end I built a custom GPT wired to the Google Sheets API so the marketing interns could write personalized outreach from customer records and track who had been contacted.",
         "image": "boardal",
-        "links": [{ "label": "Instagram", "url": "https://www.instagram.com/boardal.app/" }]
+        "links": [
+            {
+                "label": "Instagram",
+                "url": "https://www.instagram.com/boardal.app/"
+            }
+        ]
     }
 ]
