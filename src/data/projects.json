@@ -201,7 +201,7 @@
         "startDate": "July 2026",
         "endDate": "Present",
         "link": "https://github.com/iamsorenl/stockpulse",
-        "demo": "https://t4brsvyq6qmnknw4lwquukjhhe0rsdqa.lambda-url.us-west-2.on.aws/",
+        "demo": "https://whxyclqjzgmx4eq2lettla53ma0ltpcl.lambda-url.us-west-2.on.aws/",
         "muiIcon": "Abc",
         "category": "personal",
         "description": "A live stock app that puts price trends and crowd sentiment on the same chart.\nIt flags the days when the crowd and the price disagree. It runs on AWS for free and watches its own usage, switching itself off before it can cost me anything.",
