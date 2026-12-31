@@ -447,7 +447,7 @@ describe('follow-up retrieval', () => {
       const cases = [
         ['open_demo', { title: demo.title }, `Here's ${demo.title}.`],
         ['go_to_section', { section: 'education' }, "Here's where that is on the page."],
-        ['leave_note', {}, "Leave Soren a note below and he'll reply by email."],
+        ['leave_note', {}, "Leave Soren a note below and he'll get back to you."],
       ];
       for (const [name, args, text] of cases) {
         vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(mockGroqNamedToolCall(name, args));

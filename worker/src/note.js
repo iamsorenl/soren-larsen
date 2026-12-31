@@ -12,13 +12,14 @@ function json(status, body, headers = {}) {
 }
 
 // Every field must be a string; name and email also go into email headers,
-// so CR/LF is rejected outright (header injection).
+// so CR/LF is rejected outright (header injection). An empty email means the
+// visitor left a phone number or link in the message instead.
 function validNote(b) {
   if (!b || typeof b !== 'object') return false;
   const { name, email, message } = b;
   if (typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string') return false;
   return name.length >= 1 && name.length <= 100 && !HAS_NEWLINE.test(name)
-    && email.length <= 200 && !HAS_NEWLINE.test(email) && EMAIL_RE.test(email)
+    && email.length <= 200 && !HAS_NEWLINE.test(email) && (email === '' || EMAIL_RE.test(email))
     && message.length >= 10 && message.length <= 2000;
 }
 
@@ -33,7 +34,7 @@ export async function sendNote(env, { name, email, message }) {
     body: JSON.stringify({
       from: 'Portfolio <onboarding@resend.dev>',
       to: env.NOTE_TO_EMAIL,
-      reply_to: email,
+      reply_to: email || undefined,
       subject: 'larsensoren.com note from ' + name,
       text: message,
     }),

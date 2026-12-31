@@ -105,14 +105,14 @@ const EducationCard = () => {
                                 key={`${education.school}-${education.degree || index}`}
                                 sx={{
                                     display: 'grid',
-                                    gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: education.media ? '220px minmax(0, 1fr)' : 'minmax(0, 1fr)' },
+                                    gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: education.media ? '220px minmax(0, 1fr)' : 'minmax(0, 1fr)' },
                                     borderRadius: '10px',
                                     overflow: 'hidden',
                                     border: (t) => `1px solid ${t.palette.divider}`,
                                 }}
                             >
                             {education.media && (
-                                <Box data-testid="degree-photo" sx={{ aspectRatio: { xs: '16 / 9', sm: 'auto' }, minHeight: { sm: 170 } }}>
+                                <Box data-testid="degree-photo" sx={{ width: '100%', aspectRatio: { xs: '16 / 9', md: 'auto' }, maxHeight: { xs: 300, md: 'none' }, minHeight: { md: 170 } }}>
                                     <CyclingMedia items={education.media} label={`${education.degree} photos`} />
                                 </Box>
                             )}
@@ -140,7 +140,7 @@ const EducationCard = () => {
                                             my: 1,
                                             alignItems: 'center',
                                             gap: 1,
-                                            flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                                            flexWrap: { xs: 'wrap', md: 'nowrap' },
                                         },
                                     }}
                                 >
@@ -154,7 +154,7 @@ const EducationCard = () => {
                                     >
                                         <School sx={{ fontSize: 16 }} />
                                     </Avatar>
-                                    <Box sx={{ flex: '1 1 180px', minWidth: 0 }}>
+                                    <Box sx={{ flex: { xs: '1 1 calc(100% - 36px)', md: '1 1 180px' }, minWidth: 0 }}>
                                         <Typography
                                             variant="body2"
                                             component="h3"

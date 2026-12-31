@@ -28,13 +28,14 @@ test('phone shows as (858) 210-2261', () => {
     expect(contact[0].phone).toBe('(858) 210-2261');
 });
 
-test('the note bubble is the only way in, and it opens the note form', () => {
+test('the note comes before the contact links, and it opens the note form', () => {
     const seen = [];
     const on = (e) => seen.push(e.detail);
     window.addEventListener('portfolio:open-chat', on);
     render(<ContactCard />);
-    expect(screen.queryByRole('button', { name: /Leave me a note/i })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /write me a note/i }));
+    const note = screen.getByRole('button', { name: /write me a note/i });
+    expect(note.compareDocumentPosition(screen.getByRole('list', { name: 'Ways to reach me' }))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    fireEvent.click(note);
     window.removeEventListener('portfolio:open-chat', on);
     expect(seen).toEqual([{ prompt: 'Leave Soren a note' }]);
 });

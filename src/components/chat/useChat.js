@@ -34,7 +34,7 @@ function toWire(messages) {
 // Prompts answered without a network call.
 const LOCAL_ANSWERS = {
     [CONTACT_PROMPT]: { content: "Here's how to reach Soren.", action: { type: 'contact' } },
-    [NOTE_PROMPT]: { content: "Leave Soren a note below and he'll reply by email.", action: { type: 'note' } },
+    [NOTE_PROMPT]: { content: "Leave Soren a note below and he'll get back to you.", action: { type: 'note' } },
 };
 
 export function useChat() {

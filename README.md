@@ -349,6 +349,7 @@ The React build reads the Worker URL from `REACT_APP_CHAT_WORKER_URL`. Locally, 
 
 - **CI** — `.github/workflows/ci.yml` runs frontend lint/test/build **and** the worker's Vitest suite on every PR; `deploy.yml` gates the Firebase deploy on the worker tests passing. (The worker itself is still deployed manually via `cd worker && npm run deploy` — no Cloudflare token is stored in CI.)
 - **CSP** — `firebase.json` serves a Content-Security-Policy. Because it uses `script-src 'self'`, the committed root `.env` sets `INLINE_RUNTIME_CHUNK=false` so CRA emits the webpack runtime as an external file instead of an inline `<script>`. If you add a third-party origin (analytics, fonts, an image host), widen the matching CSP directive in `firebase.json` or the resource will be blocked.
+- **Analytics** — `src/analytics.js` loads PostHog on larsensoren.com only, without cookies or session recording. It records clicks, page exits and the note form's steps. The chat panel carries `ph-no-capture`, so never remove that class, and never pass typed text to `track()`.
 
 > The hero/carousel photos in `src/images/` are optimized (longest edge ≤1200px, ≤~250KB each) — keep new additions in that range so the bundle stays light.
 

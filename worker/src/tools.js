@@ -125,7 +125,7 @@ const CANNED_REPLIES = {
   contact: () => "Here's how to reach Soren directly.",
   demo: (a) => `Here's ${a.title}.`,
   section: () => "Here's where that is on the page.",
-  note: () => "Leave Soren a note below and he'll reply by email.",
+  note: () => "Leave Soren a note below and he'll get back to you.",
 };
 
 /** Fixed one-line reply for a resolved client action (replaces the phase-2 model call). */
