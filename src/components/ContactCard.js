@@ -16,7 +16,6 @@ const softBreaks = (v) => v.split(/(?<=[@/-])/).flatMap((part, i) => (i ? [<wbr 
 
 // Example notes the bubble types out. Wording approved by Soren 2026-11-12.
 const BUBBLE_LINES = ['Hey Soren, loved the No RAGrets demo…', 'Are you open to talking about a role?', 'Want to grab coffee in SF?'];
-const BUBBLE_LABEL = 'click to write me a note';
 
 // Types each line, holds, deletes, moves on. Reduced motion: first line, still.
 const useTyped = (lines, reduced) => {
@@ -57,7 +56,7 @@ const ContactCard = () => {
     const aim = (e) => {
         const r = e.currentTarget.getBoundingClientRect();
         const c = cardRef.current.getBoundingClientRect();
-        setTarget({ x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2, rx: r.width * 0.7, ry: r.height * 0.75 });
+        setTarget({ x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height / 2, rx: r.width * 0.7 + 8, ry: r.height * 0.75 + 10 });
     };
 
     return (
@@ -87,17 +86,59 @@ const ContactCard = () => {
                 </Typography>
 
                 <Box
+                    component="button"
+                    type="button"
+                    onClick={openNote}
+                    aria-label="Write me a note"
+                    onMouseEnter={aim}
+                    onFocus={aim}
+                    onMouseLeave={() => setTarget(null)}
+                    onBlur={() => setTarget(null)}
+                    sx={(th) => ({
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'flex-start',
+                        gap: 2,
+                        width: '100%',
+                        maxWidth: 560,
+                        mt: 3,
+                        p: { xs: 2.5, md: 3 },
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        font: 'inherit',
+                        color: 'text.primary',
+                        bgcolor: th.palette.mode === 'dark' ? '#1f2457' : '#eef0fb',
+                        border: `2px solid ${th.palette.primary.main}`,
+                        borderRadius: '20px 20px 20px 6px',
+                        boxShadow: `0 8px 28px ${alpha(th.palette.primary.main, 0.25)}`,
+                        transition: reduced ? 'none' : 'transform .18s, box-shadow .18s',
+                        '&:hover, &:focus-visible': {
+                            transform: reduced ? 'none' : 'translateY(-3px)',
+                            boxShadow: `0 12px 36px ${alpha(th.palette.primary.main, 0.45)}`,
+                        },
+                        '&:focus-visible': { outline: `2px solid ${th.palette.text.primary}`, outlineOffset: 3 },
+                        '@keyframes caret': { '50%': { opacity: 0 } },
+                    })}
+                >
+                    {/* Untracked, so click reports show one name for this button, not each typed line. */}
+                    <Box component="span" aria-hidden="true" className="ph-no-capture" sx={{ pointerEvents: 'none', fontSize: { xs: 17, md: 20 }, lineHeight: 1.4, minHeight: { xs: '2.8em', sm: '1.4em' } }}>
+                        {typed}
+                        <Box component="span" sx={{ display: 'inline-block', width: 8, height: '1em', ml: 0.25, verticalAlign: '-0.15em', bgcolor: 'primary.main', animation: reduced ? 'none' : 'caret 1s steps(1) infinite' }} />
+                    </Box>
+                    <Box
+                        component="span"
+                        aria-hidden="true"
+                        sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.5, py: 1.25, borderRadius: '999px', bgcolor: 'primary.main', color: 'primary.contrastText', fontSize: 16, fontWeight: 700 }}
+                    >
+                        <EditNote /> Write me a note
+                    </Box>
+                </Box>
+
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 4 }}>Or reach me directly</Typography>
+                <Box
                     component="ul"
                     aria-label="Ways to reach me"
-                    sx={{
-                        listStyle: 'none',
-                        p: 0,
-                        m: 0,
-                        mt: 3,
-                        display: 'grid',
-                        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(5, minmax(0, 1fr))' },
-                        gap: 1.25,
-                    }}
+                    sx={{ listStyle: 'none', p: 0, m: 0, mt: 1, mb: 8, display: 'flex', flexWrap: 'wrap', gap: 1 }}
                 >
                     {tiles.map((t) => (
                         <li key={t.label}>
@@ -113,36 +154,27 @@ const ContactCard = () => {
                                     onBlur={() => setTarget(null)}
                                     sx={(th) => ({
                                         display: 'flex',
-                                        flexDirection: 'column',
                                         alignItems: 'center',
                                         gap: 0.75,
-                                        py: 1.75,
-                                        px: 0.75,
-                                        height: '100%',
-                                        boxSizing: 'border-box',
-                                        borderRadius: '12px',
+                                        py: 0.75,
+                                        px: 1.5,
+                                        borderRadius: '999px',
                                         textDecoration: 'none',
-                                        color: 'text.primary',
+                                        color: 'text.secondary',
                                         fontSize: 13,
-                                        fontWeight: 600,
                                         bgcolor: 'background.paper',
-                                        border: `1px solid ${alpha(th.palette.primary.main, 0.3)}`,
-                                        transition: reduced ? 'none' : 'transform .18s, background-color .18s, border-color .18s, box-shadow .18s',
-                                        '& svg': { color: th.palette.mode === 'dark' ? 'primary.light' : 'primary.main' },
-                                        '&:hover, &:focus-visible': {
-                                            transform: reduced ? 'none' : 'translateY(-3px)',
-                                            borderColor: 'primary.main',
-                                            bgcolor: alpha(th.palette.primary.main, 0.14),
-                                            boxShadow: `0 6px 20px ${alpha(th.palette.primary.main, 0.25)}`,
-                                            outline: 'none',
-                                        },
+                                        border: `1px solid ${th.palette.divider}`,
+                                        transition: reduced ? 'none' : 'color .18s, border-color .18s',
+                                        '& svg': { fontSize: 16 },
+                                        '&:hover, &:focus-visible': { color: 'text.primary', borderColor: 'primary.main' },
+                                        '&:focus-visible': { outline: `2px solid ${th.palette.primary.main}`, outlineOffset: 2 },
                                     })}
                                 >
                                     {t.icon}
                                     {t.label}
                                     <Box
                                         component="span"
-                                        sx={{ display: 'none', fontFamily: FONT_MONO, fontSize: 11, fontWeight: 400, color: 'text.secondary', overflowWrap: 'anywhere', textAlign: 'center', '@media (hover: none)': { display: 'block' } }}
+                                        sx={{ display: 'none', fontFamily: FONT_MONO, fontSize: 11, overflowWrap: 'anywhere', '@media (hover: none)': { display: 'block' } }}
                                     >
                                         {softBreaks(t.value)}
                                     </Box>
@@ -150,40 +182,6 @@ const ContactCard = () => {
                             </Tooltip>
                         </li>
                     ))}
-                </Box>
-
-                <Box sx={{ position: 'relative', height: 110, mt: 2 }}>
-                    <Box
-                        component="button"
-                        type="button"
-                        onClick={openNote}
-                        aria-label="Write me a note"
-                        sx={(th) => ({
-                            position: 'absolute',
-                            left: 0,
-                            bottom: 22,
-                            maxWidth: '100%',
-                            textAlign: 'left',
-                            cursor: 'pointer',
-                            font: 'inherit',
-                            fontSize: 14,
-                            color: 'text.primary',
-                            bgcolor: th.palette.mode === 'dark' ? '#1f2457' : alpha(th.palette.primary.main, 0.08),
-                            border: `1px solid ${alpha(th.palette.primary.main, 0.4)}`,
-                            borderRadius: '14px 14px 14px 4px',
-                            px: 1.75,
-                            py: 1.25,
-                            transition: 'border-color .2s',
-                            '&:hover, &:focus-visible': { borderColor: 'primary.main', outline: 'none' },
-                            '@keyframes caret': { '50%': { opacity: 0 } },
-                        })}
-                    >
-                        <span aria-hidden="true">{typed}</span>
-                        <Box component="span" aria-hidden="true" sx={{ display: 'inline-block', width: 7, height: 15, ml: 0.25, verticalAlign: -2, bgcolor: 'primary.main', animation: reduced ? 'none' : 'caret 1s steps(1) infinite' }} />
-                        <Box component="small" aria-hidden="true" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontSize: 10, color: 'text.secondary', mt: 0.5 }}>
-                            <EditNote sx={{ fontSize: 12 }} /> {BUBBLE_LABEL}
-                        </Box>
-                    </Box>
                 </Box>
             </CardContent>
         </Card>

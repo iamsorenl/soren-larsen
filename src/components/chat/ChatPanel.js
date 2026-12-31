@@ -92,6 +92,7 @@ function ChatPanel({ open, onClose, chat }) {
                 />
             )}
             <Box
+                className="ph-no-capture" // keeps chat and form text out of click tracking
                 role="dialog"
                 aria-label="Soren's Assistant"
                 sx={{

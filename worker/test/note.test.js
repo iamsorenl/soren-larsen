@@ -49,6 +49,13 @@ describe('handleNote', () => {
     expect(sent.text).toBe(valid.message);
   });
 
+  it('sends a note without an email, and sets no reply address', async () => {
+    const f = stubFetch();
+    const res = await handleNote(mkReq({ ...valid, email: '' }), mkEnv());
+    expect(res.status).toBe(200);
+    expect(JSON.parse(f.mock.calls[0][1].body)).not.toHaveProperty('reply_to');
+  });
+
   it.each([
     ['CRLF in name', { ...valid, name: 'a\r\nBcc: x@y.z' }],
     ['LF in name', { ...valid, name: 'a\nb' }],
