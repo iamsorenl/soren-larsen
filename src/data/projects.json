@@ -138,7 +138,7 @@
             "Material-UI",
             "Responsive Web Design"
         ],
-        "details": "- Built and deployed a responsive web portfolio to highlight projects, experience, and technical skills\n- Designed for smooth navigation and consistent UX across desktop and mobile devices\n- Added interactive elements including a dynamic photo gallery and direct links to live projects and repositories\n- Used the site as an evolving hub for presenting both technical work and creative interests"
+        "details": "- Built and deployed a responsive web portfolio to highlight projects, experience, and technical skills\n- Designed for smooth navigation and consistent UX across desktop and mobile devices\n- Added interactive elements including a dynamic photo gallery and direct links to live projects and repositories"
     },
     {
         "title": "local-agent-bench",
@@ -249,6 +249,25 @@
             "Self-hosted"
         ],
         "details": "- Built magic-link sign in and per-player data rules\n- Kept one shared simulation engine so every ranked match is computed the same way on the server\n- Moved the league off its hosted backend onto my own home server in November 2026\n- Personal project",
+        "tab": "play"
+    },
+    {
+        "title": "Stillreel",
+        "preview": {"poster": "/previews/stillreel.jpg", "video": "/previews/stillreel.mp4"},
+        "startDate": "December 2026",
+        "endDate": "January 2027",
+        "link": "https://github.com/iamsorenl/stillreel",
+        "video": "https://youtu.be/O8IgG8CWNig",
+        "muiIcon": "Abc",
+        "category": "personal",
+        "description": "A free Mac app that makes short AI videos and pictures on your own computer, with no cloud service or subscription.\nYou type what you want to see, pick one of four pictures, and it turns that picture into a short video with sound. It's open source and each model is one file, so you can fork it and add your own.",
+        "tools": [
+            "Python",
+            "MLX",
+            "LTX-2.3",
+            "Z-Image"
+        ],
+        "details": "- Makes videos of 1 to 6 seconds with sound, and can extend them\n- A 2 second video takes about 3 minutes on an M3 Pro MacBook with 36 GB of memory\n- The app shows each model's size and license before it downloads anything\n- Prompts, pictures and videos stay on your computer",
         "tab": "play"
     },
     {

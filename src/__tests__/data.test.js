@@ -9,8 +9,8 @@ import highlights from '../data/highlights.json';
 const fs = require('fs');
 const path = require('path');
 
-test('play and hackathon tabs hold the four demos in order', () => {
-  expect(projects.filter(p => p.tab === 'play').map(p => p.title)).toEqual(['StockPulse', 'Ranked AI League']);
+test('play and hackathon tabs hold the five demos in order', () => {
+  expect(projects.filter(p => p.tab === 'play').map(p => p.title)).toEqual(['StockPulse', 'Ranked AI League', 'Stillreel']);
   expect(projects.filter(p => p.tab === 'hackathon').map(p => p.title)).toEqual([
     'SLAC Accelerator Fault Investigator', 'Sentinel: Cyber Incident Response Council']);
 });
