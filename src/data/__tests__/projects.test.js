@@ -12,8 +12,8 @@ test('Research holds No RAGrets, EduMUSE and the three NLP projects, in order', 
     ]);
 });
 
-test('no project was removed (15 before pass 3, 3 added)', () => {
-    expect(projects).toHaveLength(18);
+test('no project was removed (15 before pass 3, 4 added)', () => {
+    expect(projects).toHaveLength(19);
 });
 
 test('SLAC has no photo (that photo is a hero moment now) and keeps the X-ray laser link', () => {

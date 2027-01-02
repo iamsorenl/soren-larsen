@@ -290,7 +290,7 @@ const ProjectEntry = React.memo(({ project, accent, entryId, expanded, onToggle,
 ProjectEntry.displayName = 'ProjectEntry';
 
 const TABS = [
-    { key: 'play', label: 'Play with it' },
+    { key: 'play', label: 'Apps and games' },
     { key: 'hackathon', label: 'Hackathons' },
     { key: 'how', label: 'How it works' },
     { key: 'research', label: "Master's work" },

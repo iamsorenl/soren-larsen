@@ -9,10 +9,10 @@ describe('ProjectCard tabs', () => {
         expect(screen.queryByText('policy-tree')).toBeNull();
     });
 
-    test('Play tab default shows StockPulse and the league; Hackathons shows SLAC and Sentinel', () => {
+    test('Apps and games tab is the default and shows StockPulse, the league and Stillreel; Hackathons shows SLAC and Sentinel', () => {
         render(<ProjectCard />);
-        expect(screen.getByRole('tab', { name: 'Play with it', selected: true })).toBeTruthy();
-        expect(screen.getAllByRole('article').map((a) => a.id)).toEqual(['project-stockpulse', 'project-ranked-ai-league']);
+        expect(screen.getByRole('tab', { name: 'Apps and games', selected: true })).toBeTruthy();
+        expect(screen.getAllByRole('article').map((a) => a.id)).toEqual(['project-stockpulse', 'project-ranked-ai-league', 'project-stillreel']);
         act(() => { window.dispatchEvent(new CustomEvent('portfolio:projects-tab', { detail: 'hackathon' })); });
         expect(screen.getByRole('tab', { name: 'Hackathons', selected: true })).toBeTruthy();
         expect(screen.getAllByRole('article').map((a) => a.id)).toEqual(['project-slac', 'project-sentinel-cyber-incident-response-council']);
